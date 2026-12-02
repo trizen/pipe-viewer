@@ -275,6 +275,7 @@ sub set_lwp_useragent {
 
     push @{$agent->requests_redirectable}, 'POST';
     $self->{lwp} = $agent;
+    push(@LWP::Protocol::http::EXTRA_SOCK_OPTS, MaxLineLength => 0);
     return $agent;
 }
 
