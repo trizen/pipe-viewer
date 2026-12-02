@@ -5,6 +5,10 @@
 
 [CHANGELOG]
 
+Version 0.6.0
+
+- Fix `500 headers too long` issue, caused by YouTube changes.
+
 Version 0.5.9
 
 - Fix title extraction for `shorts`.

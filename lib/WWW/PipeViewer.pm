@@ -7,7 +7,7 @@ use warnings;
 use Memoize qw(memoize);
 use WWW::PipeViewer::ParseJSON;
 
-our $VERSION = '0.5.9';
+our $VERSION = '0.6.0';
 
 # ============================================================================
 # MEMOIZATION SETUP
@@ -255,6 +255,9 @@ sub default_arguments {
 sub set_lwp_useragent {
     my ($self) = @_;
 
+    require LWP::Protocol::http;
+    push(@LWP::Protocol::http::EXTRA_SOCK_OPTS, MaxLineLength => 0);
+
     my $lwp = (
         eval { require LWP::UserAgent::Cached; 'LWP::UserAgent::Cached' }
           // do { require LWP::UserAgent; 'LWP::UserAgent' }
@@ -275,7 +278,6 @@ sub set_lwp_useragent {
 
     push @{$agent->requests_redirectable}, 'POST';
     $self->{lwp} = $agent;
-    push(@LWP::Protocol::http::EXTRA_SOCK_OPTS, MaxLineLength => 0);
     return $agent;
 }
 
